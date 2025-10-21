@@ -37,14 +37,14 @@ def get_func_args(func, stripself=False):
         return [x for x in get_func_args(func.func)[len(func.args):]
                 if not (func.keywords and x in func.keywords)]
     elif hasattr(func, '__call__'):
+        raise TypeError('%s is not callable' % type(func))
+    else:
         if inspect.isroutine(func):
             return []
         elif getattr(func, '__name__', None) == '__call__':
-            return []
-        else:
             return get_func_args(func.__call__, True)
-    else:
-        raise TypeError('%s is not callable' % type(func))
+        else:
+            return []
     if stripself:
         func_args.pop(0)
     return func_args
