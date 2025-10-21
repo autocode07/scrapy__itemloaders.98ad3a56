@@ -17,10 +17,6 @@ def arg_to_iter(arg):
     """
     if arg is None:
         return []
-    elif not isinstance(arg, _ITERABLE_SINGLE_VALUES) and hasattr(arg, '__iter__'):
-        return arg
-    else:
-        return [arg]
 
 
 def get_func_args(func, stripself=False):
